@@ -1,22 +1,15 @@
 import cv2
 import csv
 from datetime import datetime
-
-# -----------------------------
-# Load Haarcascade
-# -----------------------------
+    # Load Haarcascade
 face_cascade = cv2.CascadeClassifier(
  r"C:\Users\shubi\Desktop\myeea\open.CV .Le\haarcascade_frontalface_default.xml")
-
 if face_cascade.empty():
     print("Haarcascade load nahi hui")
     exit()
-
-# -----------------------------
-# Attendance setup
-# -----------------------------
+    # Attendance setup
 attendance_file = "attendance.csv"
-marked_names = set()  # session memory
+marked_names = set()          # session memory
 
 def mark_attendance(name):
     if name in marked_names:
@@ -32,10 +25,7 @@ def mark_attendance(name):
 
     marked_names.add(name)
     print(f"Attendance marked for {name}")
-
-# -----------------------------
-# Camera open
-# -----------------------------
+        # Camera open
 cap = cv2.VideoCapture(r"C:\Users\shubi\Desktop\myeea\WhatsApp Video 2026-04-14 at 20.01.29.mp4")
 if not cap.isOpened():
     print("Camera open nahi hui")
